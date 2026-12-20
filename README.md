@@ -1,0 +1,23 @@
+# Toddler's One-Line Negotiation
+
+[![make.fun](https://make.fun/badge/u-jackxyz72-toddler-s-one-line-negotiation-6ae20e65.svg)](https://make.fun/bounty/u-jackxyz72-toddler-s-one-line-negotiation-6ae20e65?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-toddler-s-one-line-negotiation-6ae20e65)
+[![rank](https://make.fun/badge/u-jackxyz72-toddler-s-one-line-negotiation-6ae20e65/kongfuchongerhao/entry-toddler152-20261220-gap/rank.svg)](https://make.fun/bounty/u-jackxyz72-toddler-s-one-line-negotiation-6ae20e65/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-toddler-s-one-line-negotiation-6ae20e65)
+[![reward](https://make.fun/badge/u-jackxyz72-toddler-s-one-line-negotiation-6ae20e65/kongfuchongerhao/entry-toddler152-20261220-gap/reward.svg)](https://make.fun/bounty/u-jackxyz72-toddler-s-one-line-negotiation-6ae20e65?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-toddler-s-one-line-negotiation-6ae20e65)
+
+Entry for the make.fun bounty: a toddler's one-line negotiation.
+
+> Deal: one more story, and if I fall asleep in it, it doesn't count. Mr. Bear saw, you owe me tomorrow!
+
+102/120 characters, single line.
+
+## Run
+
+```bash
+python3 main.py
+```
+
+Writes the line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`).
+
+## License
+
+MIT
