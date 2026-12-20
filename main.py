@@ -1,47 +1,54 @@
-"""Toddler's One-Line Negotiation: entry.
+"""Toddler's One-Line Negotiation.
 
-One line, three moves: the offer, the loophole, and the witness who
-makes tomorrow's debt enforceable.
+The child negotiates like a tiny lawyer: one more story, a loophole
+for falling asleep mid-story, and Mr. Bear as witness so the debt
+rolls over to tomorrow.
 """
 
 import os
 import sys
-from pathlib import Path
 
-ENTRY = (
-    "Deal: one more story, and if I fall asleep in it, it doesn't count. "
-    "Mr. Bear saw, you owe me tomorrow!"
-)
-LIMIT = 120
+LINE = "Deal: one more story, and if I fall asleep in it, it doesn't count. Mr. Bear saw, you owe me tomorrow!"
+MAX_CHARS = 120
 
 
-def check(text: str) -> None:
-    """Guard the contest shape: one line, no padding, within limit."""
-    if "\n" in text:
-        raise ValueError("entry must be a single line")
-    if text != text.strip():
-        raise ValueError("entry must not have leading/trailing space")
-    if not 1 <= len(text) <= LIMIT:
-        raise ValueError(f"entry is {len(text)} chars, limit is {LIMIT}")
+def validate(text):
+    """Enforce the one-line contest shape before anything is written."""
+    if not text:
+        raise ValueError("entry is empty")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must fit on one line")
+    if text.strip() != text:
+        raise ValueError("entry has leading or trailing whitespace")
+    if len(text) > MAX_CHARS:
+        raise ValueError(f"entry is {len(text)} chars, over the {MAX_CHARS} limit")
+    if text[-1] not in ".!?":
+        raise ValueError("entry must end with sentence punctuation")
 
 
-def destination() -> Path:
-    """Resolve where entry.txt lands, honouring the harness override."""
-    folder = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    folder.mkdir(parents=True, exist_ok=True)
-    return folder / "entry.txt"
+def output_file():
+    """Where the harness expects the entry: $MAKEFUN_OUTPUT_DIR/entry.txt."""
+    directory = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(directory, exist_ok=True)
+    return os.path.join(directory, "entry.txt")
 
 
-def main() -> int:
-    check(ENTRY)
-    target = destination()
-    staging = target.with_suffix(".tmp")
-    staging.write_text(ENTRY + "\n", encoding="utf-8")
-    os.replace(staging, target)  # atomic: no half-written entry.txt
-    print(ENTRY)
-    print(f"[{len(ENTRY)}/{LIMIT} chars -> {target}]", file=sys.stderr)
+def emit(text, path):
+    """Write via a staging file so entry.txt is never half-written."""
+    staging = path + ".tmp"
+    with open(staging, "w", encoding="utf-8") as handle:
+        handle.write(text + "\n")
+    os.replace(staging, path)
+
+
+def main():
+    validate(LINE)
+    path = output_file()
+    emit(LINE, path)
+    print(LINE)
+    print(f"entry: {len(LINE)}/{MAX_CHARS} chars -> {path}", file=sys.stderr)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())
